@@ -88,11 +88,29 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 #steps button{flex:none}#steps [aria-pressed=true]{background:var(--ink);color:#fff}
 #dbgon,#helpon{width:auto!important;height:32px!important;margin:6px 4px 0 0;padding:0 10px;font-size:14px;font-weight:700;background:#ffffffe0!important;border-radius:16px}
 #dbgon[hidden],#helpon[hidden]{display:none!important}
-#help{max-height:calc(100% - 32px);overflow-y:auto}
-#help h3{font-size:16px;margin:18px 0 4px}#help p{margin:0 0 8px;font-size:15px}
-#help .b{min-height:46px;padding:0 18px;border-radius:23px;font-weight:700;background:var(--ink);color:#fff;margin-top:8px}
-#help .w{border:2px solid var(--red);border-radius:6px;padding:10px 12px}
-#bk{height:76px;font-size:16px}#bkmsg{font-weight:700;color:var(--deep);min-height:1.5em}
+#help{width:min(640px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow-y:auto;padding:0 22px 22px}
+#help .top{display:flex;justify-content:space-between;align-items:center;padding-top:14px}#help h2{margin:0}
+#helpoff{min-height:44px;padding:0 6px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#htab{position:sticky;top:0;z-index:2;display:flex;background:#fff;padding:8px 0;border-bottom:2px solid var(--ink)}
+#htab button{flex:1 1 auto;min-height:44px;padding:0 6px;font-weight:700;font-size:15px;border-radius:22px}
+#htab [aria-selected=true]{background:var(--ink);color:#fff}
+#help h3{font:400 23px/1.3 var(--brush);margin:24px 0 6px}#help p{margin:0 0 8px;font-size:15px}
+#help .b{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:23px;font-weight:700;background:var(--ink);color:#fff;margin-top:8px}
+#help .file{background:var(--red);cursor:pointer}#bkfile:focus-visible+label{outline:3px solid var(--ink)}
+#help .w{border:2px solid var(--red);border-radius:6px;padding:10px 12px;margin-top:14px}
+#help ol{list-style:none;counter-reset:n;padding:0;margin:16px 0 0}
+#help li{counter-increment:n;position:relative;padding:0 0 14px 46px;font-size:15px}
+#help li b{display:block;font-size:17px}
+#help li::before{content:counter(n);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+#help canvas{width:100%;display:block;border-bottom:2px solid var(--ink)}
+.pics div{text-align:center;font-weight:700;font-size:14px;line-height:1.35}.pics span{display:block;padding-top:4px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:center}
+.ten10{background:var(--red);color:#fff;text-align:center;padding:18px 6px;border-radius:4px;font-weight:700}.ten10 b{display:block;font:400 40px/1.1 var(--brush)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 10px}
+.two>div{border:2px solid var(--ink);border-radius:6px;padding:12px;display:flex;flex-direction:column;align-items:flex-start}.two b{font-size:17px}.two .b{margin-top:auto!important}
+@media(max-width:520px){.pics{grid-template-columns:1fr 1fr}.duo,.two{grid-template-columns:1fr}.duo{gap:8px}.duo canvas{max-width:260px}#htab button{font-size:14px;padding:0 3px}}
+#bk{height:76px;font-size:16px}#bkmsg{position:sticky;bottom:0;background:#fff;font-weight:700;color:var(--deep)}#bkmsg:not(:empty){padding:10px 0;border-top:2px solid var(--deep);margin-top:12px}
 .none .s{font-size:14px;font-weight:500}.none .s button{min-height:44px;padding:0 6px;background:none;color:#fff;text-decoration:underline;text-underline-offset:4px;font-size:14px}
 .none{grid-column:1/-1;text-align:center;padding:14px 8px;max-width:26em;margin:auto}
 .none p{margin:0 0 14px;font-weight:700}
@@ -175,20 +193,48 @@ textarea{resize:vertical;height:116px}
 </dialog>
 
 <dialog id="help" aria-labelledby="ht">
-  <h2 id="ht">使い方と控え</h2>
-  <p>送る人を書き出して、年賀状を送ったら「送った」を押します。羊がもこもこになります。このアプリから年賀状が送られることはありません。</p>
-  <p class="w" id="inapp" hidden>今はLINEやSNSの中の画面で開いています。記録が続かないことがあるので、メニューから「ブラウザで開く」を選んで、SafariやChromeで使ってください。</p>
-  <h3>記録はこの端末だけに保存されます</h3>
-  <p>書いた名前がほかの人や作った人に届くことはありません。別の端末や別のブラウザでは見られず、サイトデータを消すと記録も消えます。</p>
-  <h3>ホーム画面に置く</h3>
-  <p id="homehow"></p>
-  <h3>控えをとる</h3>
-  <p>消えたときや端末を替えるときに使えます。コピーした文字を、自分のメモに貼って残してください。書いた名前も入っているので、人には送らないでください。</p>
-  <button class="b" id="bkcopy" type="button">控えをコピー</button>
-  <h3><label for="bk" style="margin:0">控えから戻す</label></h3>
-  <textarea id="bk" autocomplete="off" placeholder="控えの文字をここに貼る"></textarea>
+  <div class="top"><h2 id="ht">使い方</h2><button type="button" id="helpoff">閉じる</button></div>
+  <div id="htab" role="tablist"><button type="button" role="tab" data-p="0">遊び方</button><button type="button" role="tab" data-p="1">もこもこのルール</button><button type="button" role="tab" data-p="2">保存と控え</button></div>
+  <section class="pg">
+    <p class="w" id="inapp" hidden>今はLINEやSNSの中の画面で開いています。記録が続かないことがあるので、メニューから「ブラウザで開く」を選んで、SafariやChromeで使ってください。</p>
+    <ol>
+      <li><b>送る人を書き出す</b>「送る人を追加」で、1行に1人ずつ書きます。あだ名でも大丈夫です。</li>
+      <li><b>年賀状を送る</b>LINEやメールなど、いつもの方法で送ります。このアプリから年賀状が送られることはありません。</li>
+      <li><b>「送った」を押す</b>はがきが毛玉になって飛んでいき、羊がもこもこになります。押し間違えたら「もどす」で戻せます。</li>
+    </ol>
+    <h3>名前は毛で隠れています</h3>
+    <p>人に画面を見られても、だれに送るかは分かりません。毛をさわると4秒だけ見えます。右上の目のマークで、全員分を見ることもできます。「家族」「仕事」などの目印は、隠れずに見えます。</p>
+    <h3>ホーム画面に置く</h3>
+    <p id="homehow"></p>
+  </section>
+  <section class="pg" hidden>
+    <h3>全員に送ると100%</h3>
+    <p>もこもこ度は、送ると決めた人のうち何人に送ったかで決まります。30人に送ると決めたときは、こう変わります。</p>
+    <div class="pics" id="pic1"></div>
+    <p>10人でも30人でも、全員に送れば羊は100%のもこもこになります。人数が少ないほど、1人で増える量は大きくなります。途中で人を足しても、もこもこ度は減りません。</p>
+    <h3>50人分で冠がつく</h3>
+    <div class="duo"><div id="pic2"></div><p>送った人数が合計50人分になると、羊が冠をかぶります。50人いなくても、全員に送り終えたあとに人を足して、もう1人送ると冠がもらえます。</p></div>
+    <h3>100%のあとは子羊がやって来る</h3>
+    <div class="duo"><div id="pic3"></div><p>全員に送り終えたあとに人を足すと、1人送るごとに5%ずつ増えます。5人ごとに子羊が1匹来て、8匹までそろいます。そのあとは子羊も1匹ずつ冠をかぶります。</p></div>
+    <h3>コミュニティやSNSへの投稿は10人分</h3>
+    <div class="duo"><div class="ten10"><b>1件</b><span>＝ 10人分</span></div><p>「投稿する（10人分）」で追加した投稿先は、1件で10人分と数えます。メンバーが100人いるコミュニティでも、数えるのは10人分だけです。5件投稿すると50人分なので、冠がもらえます。</p></div>
+  </section>
+  <section class="pg" hidden>
+    <h3>記録はこの端末だけに保存されます</h3>
+    <p>書いた名前がほかの人や作った人に届くことはありません。別の端末や別のブラウザでは見られず、サイトデータを消すと記録も消えます。大事な記録は控えをとってください。</p>
+    <h3>控えをとる</h3>
+    <div class="two">
+      <div><b>HTMLファイル</b><p>今の羊の絵と、送った人の一覧が1枚のページになります。開いて見返せて、記録を戻すときにも使えます。</p><button class="b" id="bkhtml" type="button">HTMLで保存</button></div>
+      <div><b>文字</b><p>記録を戻すための文字です。自分のメモに貼って残してください。</p><button class="b" id="bkcopy" type="button">文字でコピー</button></div>
+    </div>
+    <p>どちらにも名前が入っているので、人には送らないでください。</p>
+    <h3>控えから戻す</h3>
+    <label class="b file" for="bkfile">HTMLファイルを選ぶ</label><input class="vh" type="file" id="bkfile" accept=".html,.htm,text/html">
+    <label for="bk">または、コピーした文字を貼る</label>
+    <textarea id="bk" autocomplete="off" placeholder="控えの文字をここに貼る"></textarea>
+    <button class="b" id="bkload" type="button">この控えに戻す</button>
+  </section>
   <div id="bkmsg" role="status"></div>
-  <div class="row"><button class="b" id="bkload" type="button" style="margin:0">この控えに戻す</button><button type="button" id="helpoff">閉じる</button></div>
 </dialog>
 
 <script>
@@ -204,7 +250,7 @@ const INK='#16130f', RED='#cf2a1c';
 /* ---------- 保存。people は {id:{name,mark,at,sent,g}}。g はその1通で増えたもこもこの量 ---------- */
 let people={}, ready=false, cloud=null, tab=0, showAll=false, sound=ls.get('moko-sound')!==false;
 const INAPP=/\bLine\/|FBAN|FBAV|Instagram|MicroMessenger/.test(navigator.userAgent);
-let dbg=null, timer=0;   // dbg = 本番のリストの控え。null なら通常モード
+let hat=false, dbg=null, timer=0;   // dbg = 本番のリストの控え。null なら通常モード
 const pend=new Map(), chain={}, peek=new Set();
 const all=()=>Object.entries(people).map(([id,p])=>({id,...p}));
 const todo=()=>all().filter(p=>!p.sent).sort((a,b)=>a.at-b.at);
@@ -273,12 +319,12 @@ function toast(t,b,act,fn){
   setTimeout(bye,act?5200:4200);
 }
 
-/* ---------- 100%を超えたあとのごほうび：1人目で冠、25%（5人）ごとに子羊。8匹そろったら子羊も冠をかぶる ---------- */
-const crowned=v=>v>1.001, lambs=v=>clamp(Math.floor((v-1)/.25+1e-6),0,16);
-function gift(a,b){
+/* ---------- 100%を超えたあとのごほうび：1人目で冠（合計50人分でも冠）、25%（5人）ごとに子羊。8匹そろったら子羊も冠をかぶる ---------- */
+const HAT=50, crowned=(v,n)=>v>1.001||n>=HAT, lambs=v=>clamp(Math.floor((v-1)/.25+1e-6),0,16);
+function gift(a,b,m,n){   // a→b はもこもこ度、m→n は人数
   const x=lambs(a),y=lambs(b);
   if(y>x)return y<=8?(y-x>1?`こひつじが${y-x}匹来ました`:'こひつじが来ました'):x<8?'こひつじがそろいました':'こひつじにも冠！';
-  return !crowned(a)&&crowned(b)?'冠をもらいました':'';
+  return !crowned(a,m)&&crowned(b,n)?'冠をもらいました':'';
 }
 
 /* ---------- 画面 ---------- */
@@ -287,8 +333,8 @@ function draw(){
   const T=todo(),D=done(),v=fluff();
   F=v;
   $('num').textContent=Math.round(v*100);
-  const nl=lambs(v);
-  if(ready&&crowned(v))$('mood').textContent=nl>=16?'みんなで王さま':nl?`こひつじ${Math.min(8,nl)}匹とおさんぽ`:'もこもこの王さま';
+  const nl=lambs(v);hat=ready&&crowned(v,sum(D));
+  if(hat)$('mood').textContent=nl>=16?'みんなで王さま':nl?`こひつじ${Math.min(8,nl)}匹とおさんぽ`:'もこもこの王さま';
   else if(ready)$('mood').textContent=(MOOD.find(m=>v>=m[0]-1e-6)||[0,'つるつるで、さむい'])[1];
   else $('mood').textContent='読み込んでいます';
   document.querySelectorAll('#kinga path').forEach((s,i)=>s.classList.toggle('on',v>=(i+1)*.25-1e-6));
@@ -305,7 +351,7 @@ function draw(){
   const L=tab?D:T, box=$('cards');
   if(!L.length){
     const c=!ready?['','']:tab?['まだ1通も送っていません','「これから」のはがきで「送った」を押すと、ここに移ります。']:D.length?['全員に届きました','思い出した人がいたら、まだ増やせます。']:['だれに送りますか？','お世話になった人を書き出してみましょう。'];
-    box.innerHTML=ready?`<div class="none"><p class="big">${c[0]}</p><p>${c[1]}</p>${tab?'':'<button data-add>送る人を追加</button>'}${PUB&&!tab&&!D.length&&!dbg?`<p class="s">${INAPP?'SafariやChromeで開き直すと、記録が残りやすくなります。':'記録はこの端末だけに保存されます。'}<br><button data-help>使い方とホーム画面への置き方</button></p>`:''}</div>`:'';
+    box.innerHTML=ready?`<div class="none"><p class="big">${c[0]}</p><p>${c[1]}</p>${tab?'':'<button data-add>送る人を追加</button>'}${PUB&&!tab&&!D.length&&!dbg?`<p class="s">${INAPP?'SafariやChromeで開き直すと、記録が残りやすくなります。':'記録はこの端末だけに保存されます。'}<br><button data-help>使い方とルールを見る</button></p>`:''}</div>`:'';
     return;
   }
   const old=new Map([...box.querySelectorAll('.card')].map(e=>[e.dataset.id,e]));
@@ -346,10 +392,10 @@ function send(id,card){
   const p=people[id];if(!p||p.sent)return;
   const now=fluff(),n=wt(p),g=gain(n),r=card.getBoundingClientRect();
   put(id,{...p,sent:Date.now(),g});peek.delete(id);
-  const v=fluff(),before=Math.round(now*100),after=Math.round(v*100),fin=!todo().length;
+  const v=fluff(),all=sum(done()),got=gift(now,v,all-n,all),before=Math.round(now*100),after=Math.round(v*100),fin=!todo().length,full=fin&&v<=1.001;
   const land=()=>{
     draw();pop(fin?2.2:n>1?2:1.2,fin);
-    toast(gift(now,v)||(fin?'全員に届きました！':['もこっ','もこもこっ','ふわっ','もふっ'][done().length%4]),fin&&!crowned(v)?`${sum(done())}人分のもこもこです。よいお年を！`:`${n>1?'投稿しました。'+n+'人分！':'1通とどけました。'}もこもこ度 ${before}% → ${after}%`,'取り消す',()=>back(id));
+    toast(full?'全員に届きました！':got||(['もこっ','もこもこっ','ふわっ','もふっ'][done().length%4]),full?`${all}人分のもこもこです。${got?'冠ももらいました！':'よいお年を！'}`:`${n>1?'投稿しました。'+n+'人分！':'1通とどけました。'}もこもこ度 ${before}% → ${after}%`,'取り消す',()=>back(id));
   };
   if(still)return land();
   // はがきが丸まって毛玉になり、羊へ飛ぶ
@@ -383,9 +429,9 @@ function setSent(n){
   while(done().length>n){const{id,...p}=done()[0];put(id,{...p,sent:0,g:0})}
 }
 function jump(n){
-  const c=done().length,f0=fluff(),a=Math.round(f0*100);if(n===c)return;
+  const c=done().length,f0=fluff(),s0=sum(done()),a=Math.round(f0*100);if(n===c)return;
   setSent(n);draw();const b=Math.round(fluff()*100),m=done().length-c,fin=!todo().length;
-  if(m>0){pop(fin?2.2:1.6,fin);toast(gift(f0,fluff())||(fin?'全員に届きました！':'もこもこっ'),`${m}通とどけました。もこもこ度 ${a}% → ${b}%`)}
+  if(m>0){pop(fin?2.2:1.6,fin);toast(gift(f0,fluff(),s0,sum(done()))||(fin?'全員に届きました！':'もこもこっ'),`${m}通とどけました。もこもこ度 ${a}% → ${b}%`)}
 }
 function stop(){clearInterval(timer);timer=0}
 function mode(on){
@@ -454,19 +500,73 @@ hot?.snapshot?.(()=>$('dlg').open?{n:$('nm').value,m:$('mk').value,id:editing,k:
 /* ---------- 使い方と控え（配布版だけ） ---------- */
 $('helpon').hidden=!PUB;
 let sure=false;
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent);
 function help(){
-  sure=false;$('bk').value='';$('bkmsg').textContent='';$('bkload').textContent='この控えに戻す';$('inapp').hidden=!INAPP;
-  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent),and=/Android/.test(navigator.userAgent);
+  $('bk').value='';$('bkfile').value='';reset();page(0);$('inapp').hidden=!INAPP;
+  const ios=IOS,and=/Android/.test(navigator.userAgent);
   $('homehow').textContent=ios?'Safariの共有ボタンから「ホーム画面に追加」を選びます。ホーム画面から開くと記録が別になるので、名前を書く前に追加してください。もう書いた場合は、控えをコピーして移せます。'
     :and?'Chromeの右上のメニューから「ホーム画面に追加」を選びます。':'パソコンではブックマークしておくと、すぐ開けます。いつも同じブラウザで開いてください。';
   $('help').showModal();$('help').scrollTop=0;
 }
+const reset=()=>{sure=false;$('bkmsg').textContent='';$('bkload').textContent='この控えに戻す'};
+function page(n){
+  document.querySelectorAll('.pg').forEach((e,i)=>e.hidden=i!==n);
+  document.querySelectorAll('#htab button').forEach((b,i)=>b.setAttribute('aria-selected',i===n));
+  reset();$('help').scrollTop=0;
+  if(n===1&&!$('pic1').children.length){
+    [0,10,20,30].forEach(c=>{const d=document.createElement('div'),t=document.createElement('span');t.textContent=`${c}人（${Math.round(c/30*100)}%）`;d.append(snap(c/30,280,250,false),t);$('pic1').append(d)});
+    $('pic2').append(snap(1,320,280,true));$('pic3').append(snap(3,320,280,true));
+  }
+}
+$('htab').onclick=e=>{const b=e.target.closest('button');if(b)page(+b.dataset.p)};
+// 今の画面とは別に、決まったもこもこ度の羊を1枚描く
+function snap(v,w,h,crown){
+  const c=document.createElement('canvas');c.width=w*2;c.height=h*2;
+  const keep=[cx,W,H,DPR,F,f,run,time,joy,sq,boil,cap.z],bz=baby.map(b=>b.z),nd=node.map(n=>n.d),kb=bits.splice(0),kw=words.splice(0),ks={...S};
+  cx=c.getContext('2d');W=w;H=h;DPR=2;F=f=v;run=.9;time=1;joy=v>=1-1e-6?1:0;sq=boil=0;cap.z=crown?1:0;
+  baby.forEach((b,i)=>b.z=lambs(v)>i?1:0);node.forEach(n=>n.d=0);
+  try{scene(0)}finally{
+    [cx,W,H,DPR,F,f,run,time,joy,sq,boil,cap.z]=keep;baby.forEach((b,i)=>b.z=bz[i]);node.forEach((n,i)=>n.d=nd[i]);bits.push(...kb);words.push(...kw);Object.assign(S,ks);
+  }
+  return c;
+}
+const pad=n=>String(n).padStart(2,'0');
+// 開いて読める控え。中に戻すためのデータも入れる
+function backupHtml(){
+  const now=new Date(),T=todo(),D=done(),day=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+  const li=p=>{const d=new Date(p.sent);return`<li><b>${esc(p.name)}</b><span>${[p.mark&&esc(p.mark),wt(p)>1&&wt(p)+'人分',p.sent&&`${d.getMonth()+1}月${d.getDate()}日`].filter(Boolean).join('・')}</span></li>`};
+  const sec=(t,L)=>L.length?`<h2>${t} <small>${sum(L)}人分</small></h2><ul>${L.map(li).join('')}</ul>`:'';
+  return`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>もこもこ年賀状の控え ${day}</title>
+<script type="text/plain" id="moko-data">${pack(people)}<\/script>
+<style>*{box-sizing:border-box}body{margin:0;background:#cf2a1c;color:#16130f;font:500 16px/1.55 "Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}header{background:#fff;text-align:center;padding:20px 16px 0}h1{font:600 26px/1.3 "Hiragino Mincho ProN","Yu Mincho",serif;margin:0}header strong{font-size:44px;line-height:1.2;display:block}img{width:100%;max-width:640px;display:block;margin:0 auto}main{max-width:900px;margin:auto;padding:8px 16px 32px}h2{color:#fff;font-size:20px;margin:22px 0 8px}h2 small{font-size:15px}ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}li{background:#fff;border-radius:3px;box-shadow:0 3px 0 #a81d12;padding:12px}li b{display:block;font-size:18px;line-height:1.35;overflow-wrap:anywhere}li span{font-size:14px;color:#a81d12}footer{color:#fff;font-size:15px;margin-top:26px}footer a{color:#fff}@media print{body{background:#fff}h2,footer,footer a{color:#16130f}li{border:1px solid #999;box-shadow:none;break-inside:avoid}}</style></head>
+<body><header><h1>もこもこ年賀状の控え</h1><div>${day}</div><strong>もこもこ度 ${Math.round(fluff()*100)}%</strong><img alt="${day}の羊" src="${snap(fluff(),800,560,hat).toDataURL('image/png')}"></header>
+<main>${sec('送った人',D)}${sec('これから送る人',T)}<footer>記録を戻すときは、<a href="https://kazuma5313.github.io/mokomoko-nenga/">もこもこ年賀状</a>の「使い方」→「保存と控え」で、このファイルを選びます。名前が入っているので、人には送らないでください。</footer></main></body></html>`;
+}
+$('bkhtml').onclick=async()=>{
+  if(dbg)mode(false);reset();
+  if(!Object.keys(people).length)return $('bkmsg').textContent='まだ記録がありません。';
+  const d=new Date(),name=`mokomoko-nenga-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.html`,file=new File([backupHtml()],name,{type:'text/html'});
+  // iPhoneは共有の画面から「ファイルに保存」する
+  if(IOS&&navigator.canShare?.({files:[file]})){
+    try{await navigator.share({files:[file]});$('bkmsg').textContent='「ファイルに保存」を選んだ場合は、控えが残っています。';return}
+    catch(e){if(e.name==='AbortError')return $('bkmsg').textContent='保存をやめました。'}
+  }
+  const a=document.createElement('a'),u=URL.createObjectURL(file);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+  $('bkmsg').textContent=INAPP?'保存できないときは、SafariやChromeで開くか、「文字でコピー」を使ってください。':`「${name}」を保存しています。ダウンロードの一覧を確かめてください。`;
+};
+$('bkfile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;reset();
+  if(f.size>3e7)return $('bkmsg').textContent='ファイルが大きすぎます。もこもこ年賀状の控えを選んでください。';
+  const m=(await f.text()).match(CODE);
+  if(!m)return $('bkmsg').textContent='もこもこ年賀状の控えではないようです。別のファイルを選んでください。';
+  $('bk').value=m[0].trim();$('bkload').click();
+};
 $('helpon').onclick=help;$('helpoff').onclick=()=>$('help').close();
-const HEAD='もこもこ年賀状の控え:';
+const HEAD='もこもこ年賀状の控え:', CODE=new RegExp(HEAD+'[A-Za-z0-9+/=\\s]+');
 const pack=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let t='';b.forEach(c=>t+=String.fromCharCode(c));return HEAD+btoa(t)};
 function unpack(t){   // 形の合わないものは受けつけない
-  const i=t.indexOf(HEAD);if(i<0)throw 0;
-  const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.slice(i+HEAD.length).replace(/\s/g,'')),c=>c.charCodeAt(0)))),out={},num=v=>Number.isFinite(v)&&v>=0?v:0;
+  t=t.match(CODE)?.[0];if(!t)throw 0;
+  const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.slice(HEAD.length).replace(/\s/g,'')),c=>c.charCodeAt(0)))),out={},num=v=>Number.isFinite(v)&&v>=0?v:0;
   Object.entries(o).slice(0,2000).forEach(([id,p])=>{
     if(!/^p[a-z0-9]{3,40}$/.test(id)||typeof p?.name!=='string'||!p.name.trim())return;
     out[id]={name:p.name.slice(0,200),mark:String(p.mark||'').slice(0,10),at:num(p.at),sent:num(p.sent),g:Math.min(5,num(p.g)),...(p.n===10?{n:10}:{})};
@@ -474,13 +574,14 @@ function unpack(t){   // 形の合わないものは受けつけない
   if(!Object.keys(out).length)throw 0;return out;
 }
 $('bkcopy').onclick=async()=>{
+  reset();
   const src=dbg||people;
   if(!Object.keys(src).length)return $('bkmsg').textContent='まだ記録がありません。';
   const t=pack(src);
   try{await navigator.clipboard.writeText(t);$('bkmsg').textContent=`${Object.keys(src).length}件の控えをコピーしました。自分のメモに貼ってください。`}
   catch{$('bk').value=t;$('bk').select();$('bkmsg').textContent='下の文字を全部選んで、コピーしてください。'}
 };
-$('bk').oninput=()=>{sure=false;$('bkload').textContent='この控えに戻す'};
+$('bk').oninput=reset;
 $('bkload').onclick=()=>{
   let n;try{n=unpack($('bk').value)}catch{return $('bkmsg').textContent='控えとして読めませんでした。最初から最後まで貼れているか確かめてください。'}
   if(dbg)mode(false);
@@ -502,7 +603,7 @@ function pof(){
 }
 
 /* ---------- 筆の羊 ---------- */
-const cv=$('cv'),cx=cv.getContext('2d');
+const cv=$('cv');let cx=cv.getContext('2d');
 let W=1,H=1,F=0,f=0,fv=0,time=0,run=0,joy=0,sq=0,sqv=0,boil=0;
 const S={x:0,y:0,k:1,rx:200,ry:150};
 const N=20,node=[...Array(N)].map((_,i)=>({a:(i+(rnd(i)-.5)*.42)/N*Math.PI*2,r:.82+rnd(i+40)*.36,d:0,v:0}));
@@ -655,7 +756,7 @@ function step(dt){
   if(still)f=F;else{fv+=((F-f)*70-fv*9)*dt;f=Math.max(0,f+fv*dt)}
   sqv+=(-sq*150-sqv*8)*dt;sq+=sqv*dt;
   const grow=(o,on)=>{if(still){o.z=on;return}o.v+=((on-o.z)*120-o.v*11)*dt;o.z=Math.max(0,o.z+o.v*dt)};   // ぽんっと現れる
-  grow(cap,crowned(F)?1:0);baby.forEach((b,i)=>grow(b,lambs(F)>i?1:0));
+  grow(cap,hat?1:0);baby.forEach((b,i)=>grow(b,lambs(F)>i?1:0));
   node.forEach((n,i)=>{const a=node[(i+N-1)%N],b=node[(i+1)%N];n.v+=(-n.d*130+(a.d+b.d-2*n.d)*50-n.v*6)*dt;n.d=clamp(n.d+n.v*dt,-2.2,3.2)});
 }
 let last=0;
